@@ -27,7 +27,7 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.ledfx.const import (
     ATTR_DEVICE_SW_VERSION,
@@ -46,7 +46,7 @@ pytestmark = pytest.mark.skipif(not HOST, reason="LEDFX_HOST not set")
 
 @pytest.fixture
 def allow_ledfx_host(socket_enabled):
-    """pytest-homeassistant-custom-component pins the allowlist to 127.0.0.1."""
+    """pytest-homeassistant pins the allowlist to 127.0.0.1."""
 
     pytest_socket.socket_allow_hosts([HOST, "127.0.0.1"], allow_unix_socket=True)
     yield

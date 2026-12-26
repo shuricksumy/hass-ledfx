@@ -35,7 +35,14 @@ jobs:
           # interpreter would quietly resolve to an older Home Assistant.
           python-version: "3.15"
           cache: pip
-      - run: pip install -r requirements_test.txt
+      - name: Install Home Assistant, with the versions it was released with
+        # Without its constraints, a new release of any library that Home
+        # Assistant uses can break the tests.
+        run: |
+          pip install "homeassistant>=2026.12"
+          constraints=$(python -c "import homeassistant; print(homeassistant.__path__[0])")
+          pip install -r requirements_test.txt \
+            --constraint "$constraints/package_constraints.txt"
       - name: pytest
         # tests/test_live_ha.py skips itself unless LEDFX_HOST is set.
         run: pytest tests/ -q --cov --cov-report=term-missing

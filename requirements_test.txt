@@ -1,6 +1,6 @@
-# Brings in Home Assistant itself plus pytest, pytest-asyncio and pytest-socket
-# at versions matching the Home Assistant release it targets.
-pytest-homeassistant-custom-component
+# Home Assistant's own test plugin. It brings in Home Assistant itself plus
+# pytest and pytest-asyncio; its version is the Home Assistant release it targets.
+pytest-homeassistant>=2026.12
 
 # Linting and formatting; pinned loosely so CI matches local runs.
 ruff>=0.17.7
