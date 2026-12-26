@@ -31,9 +31,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          # Home Assistant 2026.8 requires Python >= 3.14.2; an older
-          # interpreter would quietly resolve to an older Home Assistant.
-          python-version: "3.15"
+          # Home Assistant requires Python >= 3.14.2. On 3.15, the grpcio that
+          # it pins has no wheel, and building it takes over ten minutes.
+          python-version: "3.14"
           cache: pip
       - name: Install Home Assistant, with the versions it was released with
         # Without its constraints, a new release of any library that Home
