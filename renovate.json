@@ -2,5 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>shuricksumy/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Home Assistant pins a grpcio without a wheel for Python 3.15, and building it takes over ten minutes. Raise this when it has one.",
+      "matchDepNames": ["python"],
+      "allowedVersions": "<3.15"
+    }
   ]
 }
