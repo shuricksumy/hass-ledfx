@@ -1,5 +1,22 @@
 # LedFx for Home Assistant
 
+> [!IMPORTANT]
+> ## LedFx 3 has an official integration: please move to it
+>
+> The LedFx team now makes its own Home Assistant integration,
+> **[LedFx/home-assistant-integration](https://github.com/LedFx/home-assistant-integration)**.
+> It is the one to use with LedFx 3, and I am moving to it myself.
+>
+> | You have | Use |
+> | --- | --- |
+> | LedFx **2.x** | This integration. Nothing changes for you |
+> | LedFx **3.0.0** or newer | The [official integration](https://github.com/LedFx/home-assistant-integration), with Home Assistant 2026.11 or newer |
+>
+> **LedFx 3.0.0 and the official integration are still release candidates**
+> (December 2026). If you don't want to test, stay on LedFx 2.x until 3.0.0 is out.
+>
+> **[How to move, step by step](#moving-to-ledfx-3-and-the-official-integration)**
+
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
 
 Home Assistant integration for [LedFx](https://github.com/LedFx/LedFx), the
@@ -12,6 +29,64 @@ real-time LED effect controller.
 Every LedFx **virtual** becomes a light entity with its effects and presets as
 the effect list, plus entities for the audio input, scenes and LedFx's audio
 configuration.
+
+## Moving to LedFx 3 and the official integration
+
+Both integrations are called `ledfx` inside Home Assistant, so only one can be
+installed at a time. There is no automatic move: **all entities are new**.
+
+### Before you start
+
+* Make a backup of Home Assistant.
+* **Copy LedFx's settings folder** while LedFx is stopped. LedFx 3 converts the
+  settings, and you need the copy to go back to 2.x.
+* Note where you use LedFx's entities: dashboards, automations, scripts, scenes.
+* If LedFx is behind a proxy that asks for a **user name and password**, wait: the
+  official integration can't log in that way, only with a token.
+
+### The move
+
+1. Update LedFx to 3.x and check in its own page that your lights are there.
+2. In the Marketplace (HACS), uninstall this integration. It is still set up, so
+   you are asked to delete that too. That is fine: your lights, presets and
+   scenes are kept in LedFx, not in Home Assistant.
+3. Add `https://github.com/LedFx/home-assistant-integration` as a custom
+   repository, install it, and restart Home Assistant.
+4. Go to **Settings > Devices & services > Add integration > LedFx** and enter the
+   same IP address and port as before.
+5. Put the new entities into your dashboards and automations.
+
+### What changes
+
+| | This integration | Official integration |
+| --- | --- | --- |
+| Light | `light.ledfx_192_168_1_50_matrix` | `light.matrix`, or `light.matrix_2` if another integration such as WLED already has that name |
+| Effect | `rain` | Shown as `Rain`. Starting it as `rain` still works |
+| Preset | In the light's effect list, `rain - ripples` | An entity of its own, `select.matrix_preset` |
+| Scene | `button.ledfx_192_168_1_50_party` | `scene.ledfx_party` |
+| Audio input | `select.ledfx_192_168_1_50_audio_input` | `select.ledfx_sound_input` |
+| Colour pattern | `select.…_color_pattern` | None yet. The action `ledfx.set_effect` can change an effect's settings |
+
+So look for `effect:` in your automations too, not only for the entity ids:
+
+* `effect: rain - ripples` fails. Choose the preset with `select.select_option`.
+* `singleColor`, `multiBar` and `pitchSpectrum` are now `single_color`, `multi_bar`
+  and `pitch_spectrum`.
+* A condition or template that compares the light's `effect` with `rain` needs `Rain`.
+
+### Going back
+
+Uninstall the official integration, put your copy of LedFx's settings back, start
+LedFx 2.x, and install this integration again.
+
+### If you stay on this integration with LedFx 3
+
+It is made for LedFx 2.x. In a short test with 3.0.0rc1 the lights could still be
+controlled, but every light came back as a new entity with an unreadable name such
+as `light.ledfx_192_168_1_50_vrt_x1g6hzzraq`.
+
+Problems with the official integration belong in
+[its own issues](https://github.com/LedFx/home-assistant-integration/issues).
 
 ## Requirements
 
